@@ -61,7 +61,8 @@ const sections = [
     id: "money",
     title: "How GOAT makes money",
     body: [
-      "The coin check, radar and alerts are free. GOAT AI is a paid pass (from ₦500 for 7 days) after a free trial, paid in Naira through Paystack. That is how GOAT pays for its servers and data, without selling verdicts or your data.",
+      "The coin check, radar and alerts are free. GOAT AI is a paid pass (from ₦500 for 7 days) after a free trial, and GOAT Guard Pro protects Telegram groups for ₦5,000 a month. Both are paid in Naira through Paystack (see our Refund Policy at goatwatch.app/refunds). That is how GOAT pays for its servers and data.",
+      "GOAT does not sell advertising, sponsored listings or coin promotions, and has no exchange affiliate or referral links. It never sells verdicts or your data.", // NEW (Dec 2026)
     ],
   },
   {
@@ -83,7 +84,7 @@ export default function AboutPage() {
     <LegalPage
       eyebrow="About"
       title="About GOAT"
-      updated="19 November 2026"
+      updated="2 December 2026"
       intro="GOAT helps people check crypto coins and investment platforms before they risk their money. Here is who runs it, how it works, and what it will never do."
       sections={sections}
     />

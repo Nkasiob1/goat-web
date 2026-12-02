@@ -10,7 +10,7 @@ import { a } from "@/lib/i18n/ai";                         // this window's word
 
 // Turn plain text into text + safe links (full https links, and site paths like /vet or /pay)
 function Linkify({ text, onNavigate }) {
-  const parts = String(text).split(/(https?:\/\/[^\s)]+|(?<![\w/])\/(?:vet|radar|scanner|markets|charts|news|community|dashboard|download|signup|login|pay|terms|privacy|risk|advertise|notifications)(?:[/?][^\s)]*)?)/g);
+  const parts = String(text).split(/(https?:\/\/[^\s)]+|(?<![\w/])\/(?:vet|radar|markets|charts|news|community|dashboard|download|signup|login|pay|terms|privacy|refunds|risk|notifications)(?:[/?][^\s)]*)?)/g);
   return parts.map((p, i) => {
     if (/^https?:\/\//.test(p)) return <a key={i} href={p} target="_blank" rel="noopener noreferrer" className="break-all text-forest underline">{p}</a>;
     if (p.startsWith("/")) return <Link key={i} href={p} onClick={onNavigate} className="text-forest underline">{p}</Link>; // CHANGED: closes the chat

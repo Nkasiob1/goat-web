@@ -19,8 +19,7 @@ export default function Footer() {
         { href: "/charts", label: <T k="nav.charts" /> },
         { href: "/radar", label: <T k="nav.radar" /> },
         { href: "/vet", label: <T k="nav.vet" /> },      // Token Safety Checker
-        { href: "/scanner", label: <T k="nav.scanner" /> },
-        { href: "/news", label: <T k="nav.news" /> },
+        { href: "/news", label: <T k="nav.news" /> },    // REMOVED: Scanner (now part of the Radar)
       ],
     },
     {
@@ -29,7 +28,7 @@ export default function Footer() {
       links: [
         { href: "/about", label: <S k="footer.about" /> },                 // CHANGED: About page (was the bot section)
         { href: "/community", label: <T k="nav.community" /> },
-        { href: "/advertise", label: <S k="footer.advertise" /> },
+        // REMOVED: Advertise. GOAT sells no listings, placements or promotions.
       ],
     },
     {
@@ -38,6 +37,7 @@ export default function Footer() {
       links: [
         { href: "/terms", label: <S k="footer.terms" /> },
         { href: "/privacy", label: <S k="footer.privacy" /> },
+        { href: "/refunds", label: "Refund Policy" },    // NEW: refund policy page (English, like the other legal pages)
         { href: "/risk", label: <S k="footer.risk" /> },
       ],
     },

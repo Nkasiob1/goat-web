@@ -6,9 +6,9 @@ import CoinPrice from "../../../components/CoinPrice";
 import CoinStar from "../../../components/CoinStar";
 import TradingChart from "../../../components/TradingChart";
 import { COINS } from "../../../data/coins";
-import { VENUES } from "../../../data/venues";
 import { getTopCoins } from "../../../lib/cryptoList";
-import CoinSentiment from "../../../components/CoinSentiment";
+// REMOVED (Dec 2026): "Where to buy" exchange links + members' bullish/bearish bar. Coin pages show
+// information only: price, chart, and a risk reminder. No exchange links, no buy/sell opinions.
 export function generateStaticParams() {                 // our 10 are built in advance; the other 90 are built on first visit
   return COINS.map((c) => ({ symbol: c.short.toLowerCase() }));
 }
@@ -39,8 +39,6 @@ export default async function CoinPage({ params }) {
   const coin = await findCoin(symbol);
   if (!coin) notFound();
 
-  const venues = [...VENUES].sort((a, b) => b.sponsored - a.sponsored);
-
   return (
     <main>
       <Navbar />
@@ -56,51 +54,22 @@ export default async function CoinPage({ params }) {
         <p className="mt-3 max-w-xl text-stone">{coin.about}</p>
 
         <CoinPrice symbol={coin.symbol} />
-        <div className="mt-8">
-          <CoinSentiment coin={coin.short} />            {/* what GOAT members think, plus a link to the discussion */}
-        </div>
 
         <div className="mt-10">
           <TradingChart symbol={`BINANCE:${coin.symbol}`} />
         </div>
 
-        <div className="mt-16">
-          <h2 className="text-xl font-semibold text-ink">Where to buy {coin.name}</h2>
-          <ul className="mt-6 divide-y divide-line rounded-3xl border border-line">
-            {venues.map((v) => (
-              <li key={v.name} className="flex items-center justify-between px-6 py-5">
-                <div className="flex items-center gap-3">
-                  <span className="font-semibold text-ink">{v.name}</span>
-                  <span className="text-xs text-stone">{v.type}</span>
-                  {v.sponsored && (
-                    <span className="rounded-full bg-sage px-2 py-0.5 text-xs text-moss">Sponsored</span>
-                  )}
-                </div>
-                <a
-                  href={v.url}
-                  target="_blank"
-                  rel={v.sponsored ? "noopener noreferrer sponsored" : "noopener noreferrer"}
-                  className="rounded-full border border-line px-4 py-2 text-sm font-medium text-ink hover:border-moss"
-                >
-                  Visit
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-4 text-xs leading-relaxed text-stone">
-            Availability depends on your country. Not every platform lists every coin. GOAT may earn
-            a fee from sponsored listings. Always check that a platform is licensed where you live,
-            and do your own research.
+        {/* NEW: information only. A risk reminder instead of exchange links or opinions */}
+        <div className="mt-12 rounded-3xl border border-line bg-mist p-6 text-sm leading-relaxed text-stone">
+          <p className="font-semibold text-ink">Information only, not advice</p>
+          <p className="mt-2">
+            This page shows live market data for {coin.name}. GOAT does not recommend buying, selling or
+            holding any coin, gives no price targets or trading signals, and has no exchange partners.
+            Crypto prices can fall fast. Never invest money you can&apos;t afford to lose.
           </p>
-
-          <div className="mt-8 rounded-3xl bg-sage p-6">
-            <p className="font-semibold text-ink">Run an exchange or broker?</p>
-            <p className="mt-1 text-sm text-stone">Get listed where traders decide where to buy.</p>
-            <Link href="/advertise" className="mt-4 inline-block text-sm font-medium text-moss hover:text-forest">
-              Advertise with GOAT →
-            </Link>
-          </div>
+          <Link href="/risk" className="mt-3 inline-block font-medium text-moss hover:text-forest">
+            Read the Risk Disclosure →
+          </Link>
         </div>
       </section>
       <Footer />

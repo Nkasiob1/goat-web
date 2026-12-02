@@ -57,8 +57,9 @@ const sections = [                                                 // each secti
     id: "no-advice",
     title: "No financial advice",
     body: [
-      "Everything on GOAT is general information only. That includes prices, charts, news, scanner results, Launch Radar alerts, safety checks, Company Check results, GOAT AI answers, @GOAT posts and community posts.",
-      "Nothing on GOAT is a recommendation to buy, sell or hold any asset. Always do your own research, and never invest money you cannot afford to lose. Please read our Risk Disclosure.",
+      "Everything on GOAT is general information only. That includes prices, charts, news, Launch Radar alerts, safety checks, Company Check results, GOAT AI answers, @GOAT posts and community posts.",
+      "Nothing on GOAT is a recommendation to buy, sell or hold any asset. GOAT gives no price targets or trading signals. Always do your own research, and never invest money you cannot afford to lose. Please read our Risk Disclosure.",
+      "GOAT does not sell advertising, sponsored listings or coin promotions, and has no exchange affiliate or referral links. Nobody can pay to be featured or to change a result.", // NEW (Dec 2026)
     ],
   },
   {
@@ -91,19 +92,10 @@ const sections = [                                                 // each secti
         "GOAT Guard Pro is a 30-day pass for one Telegram group. The group admin who pays is responsible for using it in line with Telegram's rules. Guard removes messages automatically using GOAT's checks; admins can switch each feature off at any time.", // NEW
         "One pass works for one GOAT ID. To use the same pass on WhatsApp and on goatwatch.app, link them: on the website open GOAT AI and tap Link WhatsApp. Passes bought separately before linking are added together.", // CHANGED: linking
       ],
-      `Refunds: if you were charged but your pass was not switched on, or you were charged twice for the same purchase, email ${CONTACT_EMAIL} with your GOAT ID and payment reference and we will activate the pass or refund you. Because a pass starts straight away, we don't refund unused days, unless GOAT AI was unavailable for a long period through our fault or the law requires a refund.`,
+      `Refunds: see our Refund Policy at goatwatch.app/refunds. In short, we refund you in full if you were charged but your pass wasn't switched on, if you were charged twice, or if you bought by mistake and ask within 24 hours without using the pass. To ask, email ${CONTACT_EMAIL} with your GOAT ID and payment reference.`, // CHANGED: full policy now on /refunds
     ],
   },
-  {
-    id: "partner-links",
-    title: "Partner links",
-    body: [
-      "Some links on GOAT may be partner (referral or affiliate) links, for example to an exchange. They are always labelled \"Partner link\".",
-      "If you sign up or trade through a partner link, GOAT may earn a commission from the partner. This costs you nothing extra.",
-      "Partners never pay for a safety verdict: a coin's 🟢, 🟡 or 🔴 result comes only from our automated checks. A partner link is not a recommendation to use that service; check that it is available and legal where you live.",
-      "When you click a partner link, we count the click (which partner and which page) to measure what's useful. We do not record who clicked.",
-    ],
-  },
+  // REMOVED (Dec 2026): "Partner links". GOAT no longer uses affiliate or referral links.
   {
     id: "third-party",
     title: "Third-party links and data",
@@ -161,7 +153,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Use"
-      updated="19 November 2026"
+      updated="2 December 2026"
       intro="These terms explain the rules for using GOAT. By creating an account, using the site or the bots, or buying GOAT AI, you agree to them."
       sections={sections}
     />

@@ -16,8 +16,7 @@ const NAV_LINKS = [                                      // labels are <T> so th
   { href: "/charts", label: <T k="nav.charts" /> },
   { href: "/radar", label: <T k="nav.radar" /> },
   { href: "/vet", label: <T k="nav.vet" /> },
-  { href: "/scanner", label: <T k="nav.scanner" /> },
-  { href: "/news", label: <T k="nav.news" /> },
+  { href: "/news", label: <T k="nav.news" /> },          // REMOVED: Scanner (/scanner now forwards to the Radar)
   { href: "/community", label: <T k="nav.community" /> },
 ];
 
