@@ -26,11 +26,19 @@ export const initTransaction = ({ email, amountKobo, reference, metadata, callba
 // Ask Paystack directly whether a payment really succeeded (never trust the browser)
 export const verifyTransaction = (reference) => paystack(`/transaction/verify/${encodeURIComponent(reference)}`);
 
-// Webhooks: Paystack signs the raw body with our secret key (HMAC SHA-512)
-export function signatureIsValid(rawBody, header) {
-  if (!header || !key()) return false;
-  const expected = createHmac("sha512", key()).update(rawBody, "utf8").digest("hex");
+// Webhooks: Paystack signs the raw body (HMAC SHA-512). Classic webhooks are signed with our secret key;
+// CHANGED: webhooks made in the new dashboard may come with their own signing code (PAYSTACK_WEBHOOK_SECRET),
+// so we accept a signature made with EITHER. Each is a secret only Paystack and GOAT know.
+const matches = (secret, rawBody, header) => {
+  if (!secret) return false;                                // that secret isn't set -> can't match
+  const expected = createHmac("sha512", secret).update(rawBody, "utf8").digest("hex");
   const a = Buffer.from(expected);
   const b = Buffer.from(String(header));
-  return a.length === b.length && timingSafeEqual(a, b);
+  return a.length === b.length && timingSafeEqual(a, b);    // constant-time compare (no timing leaks)
+};
+
+export function signatureIsValid(rawBody, header) {
+  if (!header) return false;                                // no signature = not from Paystack
+  return matches(key(), rawBody, header)                    // signed with the secret key (classic)
+    || matches(process.env.PAYSTACK_WEBHOOK_SECRET, rawBody, header); // NEW: signed with the webhook's own code
 }
