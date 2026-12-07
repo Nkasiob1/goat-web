@@ -27,6 +27,7 @@ export const AI = {
     linkWa: "Link WhatsApp", linkHelp: "Send this message to GOAT on WhatsApp within 10 minutes. Your pass will then work in both places.", linkOpen: "Open WhatsApp", linked: "WhatsApp linked ✓", // NEW: link WhatsApp
     attach: "Add a screenshot", shot: "Screenshot", badImage: "That picture couldn't be read. Try another screenshot.", // NEW: screenshots in the chat
     agreePre: "By paying, you agree to our", agreeTerms: "Terms of Use (including refunds)", agreeAnd: "and", agreePrivacy: "Privacy Policy", // NEW: pay-page consent line
+    active: "GOAT AI is active", planWeek: "Weekly pass", planMonth: "Monthly pass", planPass: "Your pass", left: "{n} days left · until {date}", left1: "Last day · until {date}", upTitle: "Upgrade to monthly", upSub: "{price} for 30 days, cheaper than weekly passes. The new days are added on top of the days you have left.", extTitle: "Stay protected: add 30 days", extSub: "{price}, added on top of the days you have left.", upBtn: "Upgrade · {price}", extBtn: "Add 30 days · {price}", askAi: "Ask GOAT AI", payActive: "Your {plan} is active until {date}. Anything you buy now is added on top, so you never lose days.",  // NEW: plan status + upgrade (after paying)
     back: "Back to GOAT", badInput: "Check your GOAT ID and email.",
   },
   fr: {
@@ -50,6 +51,7 @@ export const AI = {
     linkWa: "Lier WhatsApp", linkHelp: "Envoyez ce message à GOAT sur WhatsApp dans les 10 minutes. Votre accès fonctionnera ensuite aux deux endroits.", linkOpen: "Ouvrir WhatsApp", linked: "WhatsApp lié ✓", // NEW: link WhatsApp
     attach: "Ajouter une capture d'écran", shot: "Capture d'écran", badImage: "Impossible de lire cette image. Essayez une autre capture.", // NEW: screenshots in the chat
     agreePre: "En payant, vous acceptez nos", agreeTerms: "Conditions d'utilisation (y compris les remboursements)", agreeAnd: "et notre", agreePrivacy: "Politique de confidentialité", // NEW: pay-page consent line
+    active: "GOAT AI est actif", planWeek: "Pass hebdomadaire", planMonth: "Pass mensuel", planPass: "Votre pass", left: "{n} jours restants · jusqu'au {date}", left1: "Dernier jour · jusqu'au {date}", upTitle: "Passez au mensuel", upSub: "{price} pour 30 jours, moins cher que les pass hebdomadaires. Les nouveaux jours s'ajoutent à ceux qu'il vous reste.", extTitle: "Restez protégé : ajoutez 30 jours", extSub: "{price}, ajoutés aux jours qu'il vous reste.", upBtn: "Passer au mensuel · {price}", extBtn: "Ajouter 30 jours · {price}", askAi: "Demander à GOAT AI", payActive: "Votre {plan} est actif jusqu'au {date}. Tout nouvel achat s'ajoute, vous ne perdez aucun jour.",  // NEW: plan status + upgrade (after paying)
     back: "Retour à GOAT", badInput: "Vérifiez votre ID GOAT et votre e-mail.",
   },
   es: {
@@ -73,6 +75,7 @@ export const AI = {
     linkWa: "Vincular WhatsApp", linkHelp: "Envía este mensaje a GOAT en WhatsApp en los próximos 10 minutos. Tu pase funcionará en ambos lugares.", linkOpen: "Abrir WhatsApp", linked: "WhatsApp vinculado ✓", // NEW: link WhatsApp
     attach: "Añadir una captura de pantalla", shot: "Captura de pantalla", badImage: "No se pudo leer esa imagen. Prueba con otra captura.", // NEW: screenshots in the chat
     agreePre: "Al pagar, aceptas nuestros", agreeTerms: "Términos de uso (incluidos los reembolsos)", agreeAnd: "y nuestra", agreePrivacy: "Política de privacidad", // NEW: pay-page consent line
+    active: "GOAT AI está activo", planWeek: "Pase semanal", planMonth: "Pase mensual", planPass: "Tu pase", left: "Quedan {n} días · hasta el {date}", left1: "Último día · hasta el {date}", upTitle: "Pásate al mensual", upSub: "{price} por 30 días, más barato que los pases semanales. Los días nuevos se suman a los que te quedan.", extTitle: "Sigue protegido: añade 30 días", extSub: "{price}, sumados a los días que te quedan.", upBtn: "Pasar al mensual · {price}", extBtn: "Añadir 30 días · {price}", askAi: "Preguntar a GOAT AI", payActive: "Tu {plan} está activo hasta el {date}. Lo que compres ahora se suma, así no pierdes días.",  // NEW: plan status + upgrade (after paying)
     back: "Volver a GOAT", badInput: "Revisa tu ID de GOAT y tu correo.",
   },
   pt: {
@@ -96,6 +99,7 @@ export const AI = {
     linkWa: "Vincular WhatsApp", linkHelp: "Envie esta mensagem ao GOAT no WhatsApp em até 10 minutos. Seu passe vai funcionar nos dois lugares.", linkOpen: "Abrir WhatsApp", linked: "WhatsApp vinculado ✓", // NEW: link WhatsApp
     attach: "Adicionar uma captura de tela", shot: "Captura de tela", badImage: "Não foi possível ler essa imagem. Tente outra captura.", // NEW: screenshots in the chat
     agreePre: "Ao pagar, você concorda com nossos", agreeTerms: "Termos de Uso (incluindo reembolsos)", agreeAnd: "e nossa", agreePrivacy: "Política de Privacidade", // NEW: pay-page consent line
+    active: "O GOAT AI está ativo", planWeek: "Passe semanal", planMonth: "Passe mensal", planPass: "Seu passe", left: "Faltam {n} dias · até {date}", left1: "Último dia · até {date}", upTitle: "Mude para o mensal", upSub: "{price} por 30 dias, mais barato que os passes semanais. Os novos dias são somados aos que você ainda tem.", extTitle: "Continue protegido: adicione 30 dias", extSub: "{price}, somados aos dias que você ainda tem.", upBtn: "Mudar para o mensal · {price}", extBtn: "Adicionar 30 dias · {price}", askAi: "Perguntar ao GOAT AI", payActive: "Seu {plan} está ativo até {date}. O que você comprar agora é somado, então você não perde dias.",  // NEW: plan status + upgrade (after paying)
     back: "Voltar ao GOAT", badInput: "Verifique seu ID GOAT e o e-mail.",
   },
   ar: {
@@ -119,6 +123,7 @@ export const AI = {
     linkWa: "ربط واتساب", linkHelp: "أرسل هذه الرسالة إلى GOAT على واتساب خلال 10 دقائق. بعدها يعمل اشتراكك في المكانين.", linkOpen: "افتح واتساب", linked: "تم ربط واتساب ✓", // NEW: link WhatsApp
     attach: "أضف لقطة شاشة", shot: "لقطة شاشة", badImage: "تعذّرت قراءة هذه الصورة. جرّب لقطة شاشة أخرى.", // NEW: screenshots in the chat
     agreePre: "بالدفع، فإنك توافق على", agreeTerms: "شروط الاستخدام (بما فيها الاسترداد)", agreeAnd: "و", agreePrivacy: "سياسة الخصوصية", // NEW: pay-page consent line
+    active: "GOAT AI مفعّل", planWeek: "الاشتراك الأسبوعي", planMonth: "الاشتراك الشهري", planPass: "اشتراكك", left: "متبقٍ {n} أيام · حتى {date}", left1: "اليوم الأخير · حتى {date}", upTitle: "انتقل إلى الاشتراك الشهري", upSub: "{price} لمدة 30 يومًا، أرخص من الاشتراكات الأسبوعية. تُضاف الأيام الجديدة إلى الأيام المتبقية لديك.", extTitle: "ابقَ محميًا: أضف 30 يومًا", extSub: "{price}، تُضاف إلى الأيام المتبقية لديك.", upBtn: "الانتقال إلى الشهري · {price}", extBtn: "أضف 30 يومًا · {price}", askAi: "اسأل GOAT AI", payActive: "{plan} مفعّل حتى {date}. أي شراء جديد يُضاف إليه، فلا تخسر أي يوم.",  // NEW: plan status + upgrade (after paying)
     back: "العودة إلى GOAT", badInput: "تحقّق من معرّف GOAT والبريد الإلكتروني.",
   },
   hi: {
@@ -142,6 +147,7 @@ export const AI = {
     linkWa: "WhatsApp लिंक करें", linkHelp: "यह मैसेज 10 मिनट के अंदर WhatsApp पर GOAT को भेजें। फिर आपका पास दोनों जगह चलेगा।", linkOpen: "WhatsApp खोलें", linked: "WhatsApp लिंक है ✓", // NEW: link WhatsApp
     attach: "स्क्रीनशॉट जोड़ें", shot: "स्क्रीनशॉट", badImage: "यह तस्वीर पढ़ी नहीं जा सकी। कोई दूसरा स्क्रीनशॉट आज़माएँ।", // NEW: screenshots in the chat
     agreePre: "भुगतान करके आप हमारी", agreeTerms: "उपयोग की शर्तों (रिफ़ंड सहित)", agreeAnd: "और", agreePrivacy: "गोपनीयता नीति से सहमत होते हैं", // NEW: pay-page consent line
+    active: "GOAT AI चालू है", planWeek: "साप्ताहिक पास", planMonth: "मासिक पास", planPass: "आपका पास", left: "{n} दिन बाकी · {date} तक", left1: "आखिरी दिन · {date} तक", upTitle: "मासिक पास लें", upSub: "30 दिनों के लिए {price}, साप्ताहिक पास से सस्ता। नए दिन आपके बचे हुए दिनों में जुड़ जाते हैं।", extTitle: "सुरक्षित रहें: 30 दिन और जोड़ें", extSub: "{price}, आपके बचे हुए दिनों में जुड़ जाएंगे।", upBtn: "मासिक लें · {price}", extBtn: "30 दिन जोड़ें · {price}", askAi: "GOAT AI से पूछें", payActive: "आपका {plan} {date} तक चालू है। अभी जो भी खरीदेंगे वह जुड़ जाएगा, कोई दिन नहीं गंवाएंगे।",  // NEW: plan status + upgrade (after paying)
     back: "GOAT पर वापस जाएं", badInput: "अपनी GOAT ID और ईमेल जांचें।",
   },
   fa: {
@@ -165,6 +171,7 @@ export const AI = {
     linkWa: "اتصال واتس‌اپ", linkHelp: "این پیام را ظرف ۱۰ دقیقه در واتس‌اپ برای GOAT بفرستید. بعد اشتراک شما در هر دو جا کار می‌کند.", linkOpen: "باز کردن واتس‌اپ", linked: "واتس‌اپ متصل است ✓", // NEW: link WhatsApp
     attach: "افزودن اسکرین‌شات", shot: "اسکرین‌شات", badImage: "این تصویر خوانده نشد. اسکرین‌شات دیگری امتحان کنید.", // NEW: screenshots in the chat
     agreePre: "با پرداخت، با", agreeTerms: "شرایط استفاده (شامل بازپرداخت)", agreeAnd: "و", agreePrivacy: "سیاست حریم خصوصی ما موافقت می‌کنید", // NEW: pay-page consent line
+    active: "GOAT AI فعال است", planWeek: "اشتراک هفتگی", planMonth: "اشتراک ماهانه", planPass: "اشتراک شما", left: "{n} روز باقی‌مانده · تا {date}", left1: "روز آخر · تا {date}", upTitle: "به اشتراک ماهانه ارتقا دهید", upSub: "{price} برای ۳۰ روز، ارزان‌تر از اشتراک‌های هفتگی. روزهای جدید به روزهای باقی‌مانده شما اضافه می‌شوند.", extTitle: "محافظت را ادامه دهید: ۳۰ روز اضافه کنید", extSub: "{price}، به روزهای باقی‌مانده شما اضافه می‌شود.", upBtn: "ارتقا به ماهانه · {price}", extBtn: "افزودن ۳۰ روز · {price}", askAi: "از GOAT AI بپرسید", payActive: "{plan} شما تا {date} فعال است. هر خرید جدید اضافه می‌شود، پس هیچ روزی را از دست نمی‌دهید.",  // NEW: plan status + upgrade (after paying)
     back: "بازگشت به GOAT", badInput: "شناسه GOAT و ایمیل را بررسی کنید.",
   },
   ha: {
@@ -188,6 +195,7 @@ export const AI = {
     linkWa: "Haɗa WhatsApp", linkHelp: "Aika wannan saƙo ga GOAT a WhatsApp cikin mintuna 10. Daga nan biyanka zai yi aiki a wurare biyun.", linkOpen: "Buɗe WhatsApp", linked: "An haɗa WhatsApp ✓", // NEW: link WhatsApp
     attach: "Ƙara hoton allo", shot: "Hoton allo", badImage: "Ba a iya karanta wannan hoton ba. Gwada wani hoton allo.", // NEW: screenshots in the chat
     agreePre: "Ta biya, ka amince da", agreeTerms: "Sharuɗɗan Amfani (har da mayar da kuɗi)", agreeAnd: "da", agreePrivacy: "Manufar Sirri", // NEW: pay-page consent line
+    active: "GOAT AI yana aiki", planWeek: "Fas na mako", planMonth: "Fas na wata", planPass: "Fas ɗinka", left: "Saura kwanaki {n} · har zuwa {date}", left1: "Rana ta ƙarshe · har zuwa {date}", upTitle: "Koma kan fas na wata", upSub: "{price} na kwanaki 30, ya fi fas na mako arha. Sababbin kwanakin za a ƙara su kan sauran kwanakinka.", extTitle: "Ci gaba da kariya: ƙara kwanaki 30", extSub: "{price}, za a ƙara su kan sauran kwanakinka.", upBtn: "Koma na wata · {price}", extBtn: "Ƙara kwanaki 30 · {price}", askAi: "Tambayi GOAT AI", payActive: "{plan} ɗinka yana aiki har zuwa {date}. Duk abin da ka saya yanzu za a ƙara shi, ba za ka rasa rana ba.",  // NEW: plan status + upgrade (after paying)
     back: "Koma GOAT", badInput: "Duba GOAT ID da imel ɗinka.",
   },
   yo: {
@@ -211,6 +219,7 @@ export const AI = {
     linkWa: "So WhatsApp pọ̀", linkHelp: "Fi ọ̀rọ̀ yìí ránṣẹ́ sí GOAT lórí WhatsApp láàárín ìṣẹ́jú 10. Lẹ́yìn náà ìwé-àṣẹ rẹ máa ṣiṣẹ́ ní ibi méjèèjì.", linkOpen: "Ṣí WhatsApp", linked: "A ti so WhatsApp pọ̀ ✓", // NEW: link WhatsApp
     attach: "Fi àwòrán ojú-iboju kún un", shot: "Àwòrán ojú-iboju", badImage: "A kò lè ka àwòrán yìí. Gbìyànjú àwòrán míràn.", // NEW: screenshots in the chat
     agreePre: "Nípa sísanwó, o gbà sí", agreeTerms: "Àwọn Òfin Lílò (pẹ̀lú ìdápadà owó)", agreeAnd: "àti", agreePrivacy: "Ìlànà Àṣírí wa", // NEW: pay-page consent line
+    active: "GOAT AI ń ṣiṣẹ́", planWeek: "Ìwé ìwọlé ọ̀sẹ̀", planMonth: "Ìwé ìwọlé oṣù", planPass: "Ìwé ìwọlé rẹ", left: "Ọjọ́ {n} ló kù · títí di {date}", left1: "Ọjọ́ tó kẹ́yìn · títí di {date}", upTitle: "Gbé e sókè sí ti oṣù", upSub: "{price} fún ọjọ́ 30, ó dín owó ju ti ọ̀sẹ̀ lọ. A ó fi àwọn ọjọ́ tuntun kún àwọn ọjọ́ tó kù fún ọ.", extTitle: "Máa wà ní ààbò: fi ọjọ́ 30 kún un", extSub: "{price}, a ó fi kún àwọn ọjọ́ tó kù fún ọ.", upBtn: "Lọ sí ti oṣù · {price}", extBtn: "Fi ọjọ́ 30 kún un · {price}", askAi: "Bi GOAT AI", payActive: "{plan} rẹ ń ṣiṣẹ́ títí di {date}. Ohunkóhun tí o bá rà báyìí a ó fi kún un, o kò ní pàdánù ọjọ́ kankan.",  // NEW: plan status + upgrade (after paying)
     back: "Padà sí GOAT", badInput: "Ṣàyẹ̀wò GOAT ID àti ímeèlì rẹ.",
   },
   ig: {
@@ -234,6 +243,7 @@ export const AI = {
     linkWa: "Jikọọ WhatsApp", linkHelp: "Ziga GOAT ozi a na WhatsApp n'ime nkeji 10. Mgbe ahụ ikike gị ga-arụ ọrụ n'ebe abụọ ahụ.", linkOpen: "Mepee WhatsApp", linked: "Ejikọọla WhatsApp ✓", // NEW: link WhatsApp
     attach: "Tinye foto ihuenyo", shot: "Foto ihuenyo", badImage: "Enweghị ike ịgụ foto a. Nwaa foto ihuenyo ọzọ.", // NEW: screenshots in the chat
     agreePre: "Site n'ịkwụ ụgwọ, ị kwenyere na", agreeTerms: "Usoro Ojiji (gụnyere nkwụghachi)", agreeAnd: "na", agreePrivacy: "Iwu Nzuzo anyị", // NEW: pay-page consent line
+    active: "GOAT AI na-arụ ọrụ", planWeek: "Ikike izu", planMonth: "Ikike ọnwa", planPass: "Ikike gị", left: "Ụbọchị {n} fọdụrụ · ruo {date}", left1: "Ụbọchị ikpeazụ · ruo {date}", upTitle: "Gaa na nke ọnwa", upSub: "{price} maka ụbọchị 30, ọ dị ọnụ ala karịa nke izu. A ga-agbakwunye ụbọchị ọhụrụ n'elu ụbọchị fọdụrụ gị.", extTitle: "Nọgide na nchekwa: tinye ụbọchị 30", extSub: "{price}, a ga-agbakwunye ya n'elu ụbọchị fọdụrụ gị.", upBtn: "Gaa na nke ọnwa · {price}", extBtn: "Tinye ụbọchị 30 · {price}", askAi: "Jụọ GOAT AI", payActive: "{plan} gị na-arụ ọrụ ruo {date}. Ihe ọ bụla ị zụrụ ugbu a ga-agbakwunye, ị gaghị atụfu ụbọchị ọ bụla.",  // NEW: plan status + upgrade (after paying)
     back: "Laghachi na GOAT", badInput: "Lelee GOAT ID na email gị.",
   },
 };

@@ -14,7 +14,8 @@ function PayForm() {
   const params = useSearchParams();
   const [code, setCode] = useState((params.get("id") || "").toUpperCase()); // GOAT ID from the WhatsApp link
   const [email, setEmail] = useState("");
-  const [plan, setPlan] = useState("month");
+  const [plan, setPlan] = useState(params.get("plan") || "month"); // CHANGED: ?plan=month from the upgrade link
+  const [status, setStatus] = useState(null);              // NEW: the logged-in visitor's pass { code, paid, paidUntil, plan }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const isGroup = code.startsWith("T");                    // NEW: a Telegram group's GOAT ID -> GOAT Guard Pro
@@ -28,10 +29,10 @@ function PayForm() {
       const session = data.session;
       if (!session) return;
       if (!email && session.user.email) setEmail(session.user.email);
-      if (code) return;
       const res = await fetch("/api/ai/chat", { headers: { Authorization: `Bearer ${session.access_token}` } });
       const info = await res.json().catch(() => ({}));
-      if (info.code) setCode(info.code);
+      if (info.code) setStatus(info);                      // NEW: remember their pass (for the "active until" note)
+      if (!code && info.code) setCode(info.code);          // no ID in the link -> use their own
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -56,12 +57,21 @@ function PayForm() {
   }
 
   const price = naira(plans.find((p) => p.id === shownPlan).naira);
+  // NEW: buying for your OWN active pass? Tell them the new days are added on top (no lost days)
+  const active = !isGroup && status?.paid && status.paidUntil && status.code === code;
+  const activeNote = active && a("payActive", lang, {
+    plan: a(status.plan === "week" ? "planWeek" : status.plan === "month" ? "planMonth" : "planPass", lang),
+    date: new Date(status.paidUntil).toLocaleDateString(lang, { day: "numeric", month: "short" }),
+  });
 
   return (
     <main className="mx-auto w-full max-w-lg px-4 py-10">
       <p className="text-4xl" aria-hidden="true">🐐</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink">{a(isGroup ? "guardTitle" : "payTitle", lang)}</h1>
       <p className="mt-2 text-stone">{a(isGroup ? "guardSub" : "paySub", lang)}</p>
+      {activeNote && (                                       // NEW: "Your Weekly pass is active until 14 Dec. ..."
+        <p className="mt-5 rounded-2xl border border-forest bg-sage p-4 text-sm text-ink">✅ {activeNote}</p>
+      )}
       <ul className="mt-5 space-y-1.5 text-sm text-ink">
         {a(isGroup ? "guardPerks" : "perks", lang).split(" · ").map((p) => <li key={p}>✓ {p}</li>)}
       </ul>

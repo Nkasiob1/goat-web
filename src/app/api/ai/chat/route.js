@@ -30,11 +30,20 @@ const status = (row) => ({
   linked: Boolean(row.chat_id),                            // NEW: is a WhatsApp chat linked to this account?
 });
 
+// NEW: which pass did they buy most recently? ("week" / "month") so the site can say "Weekly pass active"
+async function lastPlan(code) {
+  const { data } = await supabaseAdmin().from("payments").select("plan")
+    .eq("code", code).eq("status", "success")
+    .order("paid_at", { ascending: false }).limit(1).maybeSingle();
+  return data?.plan || null;
+}
+
 export async function GET(request) {
   const user = await currentUser(request);
   if (!user) return NextResponse.json({ loggedIn: false });
   const row = await getAccess({ userId: user.id });
-  return NextResponse.json({ loggedIn: true, ...status(row) });
+  const plan = isPaid(row) ? await lastPlan(row.code) : null; // CHANGED: only look it up for paying people
+  return NextResponse.json({ loggedIn: true, ...status(row), plan });
 }
 
 export async function POST(request) {

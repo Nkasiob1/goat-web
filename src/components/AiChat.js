@@ -70,6 +70,13 @@ export default function AiChat() {
     window.dispatchEvent(new CustomEvent("goat:vet", { detail: address }));      // VetView runs the check
   }
 
+  // NEW: other parts of the site (e.g. the "Ask GOAT AI" button on the plan box) can open the chat
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener("goat:ai-open", openChat);
+    return () => window.removeEventListener("goat:ai-open", openChat);    // tidy up when the page changes
+  }, []);
+
   // When opened by a logged-in visitor: load their GOAT ID and free chats left
   useEffect(() => {
     if (!open || !user) return;
