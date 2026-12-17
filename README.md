@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GOAT — goatwatch.app
 
-## Getting Started
+**A live crypto-risk information platform for Global users, with real payments, AI chat, and WhatsApp/Telegram bots.**
 
-First, run the development server:
+🌐 Live: [goatwatch.app](https://goatwatch.app) · Built and run by **GOATWATCH TECHNOLOGIES** (Rivers State, Nigeria)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## What it does
+
+GOAT helps everyday users look before they leap. Users paste a coin or token and get a plain-language risk check, follow new coins on a live radar, and ask an AI assistant questions — on the web, on WhatsApp, or on Telegram, in their own language.
+
+GOAT gives information only. It is not financial advice.
+
+## Features
+
+| Area | What's built |
+|---|---|
+| **Payments** | Paystack checkout, server-side verification, and a webhook that checks the HMAC-SHA512 signature before trusting any payment |
+| **Plans** | Weekly and monthly passes; paying users see their active plan, days left, and an upgrade offer |
+| **AI assistant** | Chat on the site with usage limits per plan |
+| **Token check ("Vet")** | Plain-language risk signals for a token, with clear "information only" wording |
+| **Radar** | Feed of newly listed coins with daily summaries |
+| **WhatsApp bot** | Meta WhatsApp Cloud API webhook: users check coins by chat |
+| **Telegram bot** | Token checks and a scheduled daily summary (Vercel Cron) |
+| **Community** | Posts, moderation rules, notifications |
+| **Languages** | Interface and bot replies in 10 languages |
+| **Legal pages** | Terms, privacy, and refund policy |
+
+## Tech stack
+
+- **Next.js 16** (App Router) and **React 19**
+- **Supabase** (Postgres, auth, row-level data access)
+- **Tailwind CSS 4**
+- **Paystack** for payments
+- **Vercel** for hosting and cron jobs
+- WhatsApp Cloud API, Telegram Bot API
+
+## How payments are handled
+
+1. `POST /api/pay/init` starts a Paystack transaction on the server.
+2. The user pays on Paystack's hosted checkout.
+3. `POST /api/paystack/webhook` receives `charge.success`, verifies the `x-paystack-signature` header with HMAC-SHA512 and a timing-safe compare, then records the payment.
+4. `GET /api/pay/verify` double-checks the transaction with Paystack before unlocking the plan.
+
+Secret keys live only in server environment variables. They are never sent to the browser and never committed to this repository.
+
+## Project structure
+
+```
+src/
+  app/            pages and API routes (App Router)
+    api/pay/      payment start, status, verify
+    api/paystack/ signed webhook
+    api/whatsapp/ WhatsApp bot webhook
+    api/telegram/ Telegram bot + daily summary
+    api/ai/       AI chat
+  lib/            Supabase clients, Paystack helpers, plans, bot logic, i18n
+public/           icons and static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local   # then fill in your own keys
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
+**Nkasiobi (Precious) Ukaegbu**, full-stack developer and QA tester.
+I build Next.js + Supabase apps with real payments, and I test them before customers see them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Website: [goatwatch.app](https://goatwatch.app)
+- GitHub: [@Nkasiob1](https://github.com/Nkasiob1)
+- LinkedIn: [nkasiobi-ukaegbu](https://linkedin.com/in/nkasiobi-ukaegbu)
+- Email: support@goatwatch.app
