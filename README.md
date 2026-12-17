@@ -1,6 +1,6 @@
 # GOAT — goatwatch.app
 
-**A live crypto-risk information platform for Global users, with real payments, AI chat, and WhatsApp/Telegram bots.**
+**A live crypto-risk information platform for global users, with real payments, AI chat, and WhatsApp/Telegram bots.**
 
 🌐 Live: [goatwatch.app](https://goatwatch.app) · Built and run by **GOATWATCH TECHNOLOGIES** (Rivers State, Nigeria)
 
